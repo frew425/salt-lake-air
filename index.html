@@ -437,11 +437,14 @@ h1.aqi { font-size: 14px; font-weight: 400; }
 .a-map { display: none; }
 .vmap .vpin { position: absolute; transform: translate(-50%, -50%); min-width: 30px; height: 30px; padding: 0 7px; border-radius: 15px; border: 2px solid var(--map-edge); background: var(--c); color: #fff; font: 600 13px "Instrument Sans", sans-serif; cursor: pointer; box-shadow: 0 1px 3px rgba(20,33,48,.25); }
 .vmap .vpin.dk { color: #142130; }
+.vmap .vpin:hover, .vmap .vpin:focus-visible { box-shadow: 0 0 0 2px var(--map-land), 0 0 0 4px var(--fg-2); z-index: 1; outline: none; }
 .vmap .vpin[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--map-land), 0 0 0 4px var(--fg); z-index: 2; cursor: default; }
-.vmap .vnm { position: absolute; left: 50%; top: calc(100% + 3px); transform: translateX(-50%); font-size: 11.5px; font-weight: 500; color: var(--fg); white-space: nowrap; pointer-events: none; text-shadow: 0 0 3px var(--map-land), 0 0 3px var(--map-land); }
+/* the name is part of the pin, so clicking "Lindon" switches just like clicking the number */
+.vmap .vnm { position: absolute; left: 50%; top: calc(100% + 3px); transform: translateX(-50%); font-size: 11.5px; font-weight: 500; color: var(--fg); white-space: nowrap; text-shadow: 0 0 3px var(--map-land), 0 0 3px var(--map-land); }
 .vmap .vnm.r { left: calc(100% + 5px); top: 50%; transform: translateY(-50%); }
 .vmap .vnm.l { left: auto; right: calc(100% + 5px); top: 50%; transform: translateY(-50%); }
 .vsay { margin: 0; font-size: 14px; line-height: 1.45; color: var(--fg-2); } .vsay b { font-weight: 600; color: var(--fg); }
+.vhint { margin: 0; font-size: 14px; color: var(--fg); }
 .vsrc { margin: 0; font-size: 12.5px; color: var(--fg-2); }
 #vmap { display: flex; flex-direction: column; gap: 10px; }
 #mmeta { display: flex; gap: 14px; }
@@ -928,6 +931,9 @@ function renderValleyMap() {
   if (counties.length > 1) for (const c of counties) { const b = el("button", "mc", c === "slc" ? "Salt Lake" : "Utah County"); b.type = "button";
     b.setAttribute("aria-pressed", c === MCOUNTY); b.addEventListener("click", () => { MCOUNTY = c; renderValleyMap(); }); meta.appendChild(b); }
   const list = ok.filter(s => s.county === MCOUNTY).map(s => ({ s, aqi: stnAqi(s) })), { svg, X, Y, W, H } = mapSvg(MCOUNTY, false);
+  // say what the county buttons do: they change the map, not your station
+  const away = st && st.county !== MCOUNTY;
+  host.appendChild(el("p", "vhint", !st ? "Click a station to see its air." : away ? `Your station is ${st.name}. Click a ${COUNTY[MCOUNTY]} station to switch to it.` : `Showing ${st.name}. Click another station to switch.`));
   const map = el("div", "map vmap"); map.appendChild(svg);
   for (const { s, aqi } of list) { const cat = aqiCat(aqi ?? 0), on = st && s.id === st.id;
     const pin = el("button", "vpin" + (cat.i === 2 || cat.i === 3 ? " dk" : ""), aqi ?? "—"); pin.type = "button";
@@ -939,11 +945,11 @@ function renderValleyMap() {
   const known = list.filter(x => x.aqi != null), say = el("p", "vsay");
   if (known.length > 1) { const lo = known.reduce((a, b) => b.aqi < a.aqi ? b : a), hi = known.reduce((a, b) => b.aqi > a.aqi ? b : a);
     const cl = aqiCat(lo.aqi), ch = aqiCat(hi.aqi);
-    if (cl.i === ch.i) say.append(el("b", "", `${cl.name} across the valley.`), ` ${known.length} stations, from ${lo.aqi} at ${lo.s.name} to ${hi.aqi} at ${hi.s.name}.`);
+    if (cl.i === ch.i) say.append(el("b", "", `${cl.name} across ${COUNTY[MCOUNTY]}.`), ` ${known.length} stations, from ${lo.aqi} at ${lo.s.name} to ${hi.aqi} at ${hi.s.name}.`);
     else say.append(el("b", "", `Worst at ${hi.s.name}, ${hi.aqi}.`), ` Best at ${lo.s.name}, ${lo.aqi}.`);
   }
   host.append(map); if (say.childNodes.length) host.append(say);
-  host.appendChild(el("p", "vsrc", "Utah DAQ stations, latest reading · click a station to switch"));
+  host.appendChild(el("p", "vsrc", "Utah DAQ stations, latest reading"));
 }
 
 const picker = $("picker");
