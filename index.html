@@ -139,10 +139,9 @@ h1, h2, h3, p { margin: 0; }
 .hr { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; cursor: pointer; }
 .hr .b { width: 100%; min-height: 4px; border-radius: 2px; background: var(--c); opacity: .55; }
 .hr.best .b, .hr.sel .b { opacity: 1; }
-.under, .mixrow { display: grid; grid-template-columns: repeat(24, minmax(0,1fr)); gap: 3px; }
+.under { display: grid; grid-template-columns: repeat(24, minmax(0,1fr)); gap: 3px; }
 .under { height: 3px; margin-top: -4px; }
 .under i { background: var(--fg); border-radius: 2px; }
-.mixrow i { height: 6px; border-radius: 3px; background: var(--mix); }
 .axis { display: grid; grid-template-columns: repeat(8, minmax(0,1fr)); font-size: 12px; color: var(--fg-2); }
 .axis .now { color: var(--fg); font-weight: 500; }
 .foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -331,18 +330,10 @@ dialog#fb { max-width: 560px; }
 @media (min-width: 1000px) { .aqi .num { font-size: clamp(112px, 8vw, 140px); } .aqi .cw { font-size: clamp(36px, 2.6vw, 44px); } }
 
 /* ---------- stage 2: valley ---------- */
-.valley { margin-top: 2px; }
-.vsvg { display: block; width: 100%; height: auto; overflow: visible; }
-.valley.open .vsvg { margin-top: -8px; }
 .mtn { fill: color-mix(in srgb, var(--fg) 13%, var(--bg)); }
 .floor { stroke: color-mix(in srgb, var(--fg) 30%, var(--bg)); stroke-width: 1; }
 .lid { stroke: var(--fg); stroke-width: 1.3; stroke-dasharray: 5 4; }
-.vl { font: 500 12px "Instrument Sans", sans-serif; fill: var(--fg); }
-.vs { font: 400 11px "Instrument Sans", sans-serif; fill: var(--fg-2); }
 .vw { fill: none; stroke: var(--fg-2); stroke-width: 1.3; stroke-linecap: round; }
-.vcap { margin-top: 10px; font-size: 13.5px; line-height: 1.5; color: var(--fg-2); }
-.vcap .dot { width: 8px; height: 8px; display: inline-block; margin-right: 6px; vertical-align: 1px; }
-.vcap b { font-weight: 600; color: var(--fg); }
 /* ---------- stage 3: chart ---------- */
 .a-trend .seg { display: flex; gap: 22px; padding: 0; border-radius: 0; background: none; border-bottom: 1px solid var(--line); max-width: none; }
 .a-trend .seg button { min-height: 40px; padding: 0; border-radius: 0; background: none; margin-bottom: -1px; border-bottom: 2px solid transparent; }
@@ -363,19 +354,6 @@ dialog#fb { max-width: 560px; }
 .rl.spin svg { animation: spin .6s linear; } @keyframes spin { to { transform: rotate(360deg); } }
 .aqi { margin-top: 10px; }
 @media (max-width: 999px) { .hmeta { order: 1; } .a-valley { order: 3; } }
-@media (min-width: 1000px) { .vcap { max-width: 70ch; } }
-.vwhen { font-size: 13px; font-weight: 600; color: var(--fg); margin-bottom: 2px; }
-.vctl { position: relative; margin-top: 8px; padding-bottom: 18px; }
-.vstrip { display: flex; gap: 1px; height: 6px; border-radius: 3px; overflow: hidden; }
-.vstrip i { flex: 1; background: var(--mix); }
-.vslide { position: absolute; left: 0; right: 0; top: -9px; width: 100%; height: 24px; margin: 0; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; }
-.vslide::-webkit-slider-runnable-track { height: 24px; background: none; }
-.vslide::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: var(--bg); border: 2px solid var(--fg); box-shadow: 0 1px 4px rgba(0,0,0,.2); }
-.vslide::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 2px solid var(--fg); }
-.vslide::-moz-range-track { background: none; }
-.vticks { position: absolute; left: 0; right: 0; top: 12px; height: 14px; font-size: 11.5px; color: var(--fg-2); }
-.vticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
-.vticks span::before { content: ""; position: absolute; left: 50%; top: -6px; width: 1px; height: 4px; background: var(--fg-2); opacity: .6; }
 
 /* ---------- round 5: header station, condition sparklines ---------- */
 .top .stn { min-height: 40px; padding: 0; gap: 4px; color: var(--fg); }
@@ -412,7 +390,7 @@ dialog#fb { max-width: 560px; }
 #days .lrow:first-child, #conds .lrow:first-child { border-top: 0; }
 .a-days { order: 5; } .a-trend { order: 6; }
 /* hold space only while loading, so the page doesn't jump when the data arrives */
-#hero:has(> .empty) { min-height: 380px; } #h24:empty { min-height: 210px; } #valley:empty { min-height: 440px; } #conds:empty { min-height: 110px; } #days:empty { min-height: 190px; } #chart:empty { min-height: 250px; }
+#hero:has(> .empty) { min-height: 380px; } #h24:empty { min-height: 210px; } #valley:empty { min-height: 320px; } #chart:empty { min-height: 250px; }
 .first, .demo { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; padding: 8px 12px; border-radius: 10px; background: color-mix(in srgb, var(--fg) 5%, transparent); font-size: 13px; color: var(--fg-15); }
 .demo { background: color-mix(in srgb, var(--q3) 14%, transparent); }
 .first .lk, .demo a { font-size: 13px; font-weight: 600; white-space: nowrap; }
@@ -436,27 +414,39 @@ h1.aqi { font-size: 14px; font-weight: 400; }
 .hr .tg { position: absolute; left: 50%; transform: translateX(-50%); font-size: 10.5px; font-weight: 600; line-height: 1; color: var(--fg); }
 .hr .wxi { position: absolute; top: 0; left: 50%; transform: translateX(-50%); margin: 0; }
 .under { gap: 0; margin-top: 2px; } .under i { margin: 0 4px; border-radius: 2px; }
-.bestl { display: grid; grid-template-columns: repeat(24, minmax(0,1fr)); margin-top: -4px; font-size: 12.5px; font-weight: 600; text-align: center; }
-.mixrow { gap: 0; justify-items: center; margin-top: 2px; } .mixrow i { width: 5px; height: 5px; border-radius: 50%; }
+#best:has(.bk) { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--fg); }
+#best .bk { width: 14px; height: 3px; border-radius: 2px; background: var(--fg); }
+.under { margin-top: -6px !important; } .under + .axis { margin-top: 2px; }
 .sw i { width: 5px; height: 5px; border-radius: 50%; }
-/* inversion */
-.ci-l { font-size: 14px; color: var(--fg-2); } .ci-l b { color: var(--fg); font-weight: 600; }
-.ci-v { display: flex; align-items: baseline; gap: 10px; }
-.ci-v .n { font: 300 44px/1.05 Outfit, "Instrument Sans", sans-serif; letter-spacing: -.03em; }
-.ci-v .n small { font: 400 15px "Instrument Sans", sans-serif; letter-spacing: 0; color: var(--fg-2); }
-.ci-v .w { font-size: 16px; font-weight: 600; }
-.ci-v .s { margin-left: auto; font-size: 12.5px; color: var(--fg-2); }
-.ci .dscale { margin-top: 10px; }
-.ci-k { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); margin-top: 6px; font-size: 11.5px; line-height: 1.35; color: var(--fg-2); }
-.valley { margin-top: 14px; }
-.vstrip { gap: 0; justify-content: space-between; align-items: center; overflow: visible; border-radius: 0; }
-.vstrip i { flex: none; width: 3px; height: 3px; border-radius: 50%; }
-.cid { margin-top: 12px; }
-.cid-h { font-size: 12.5px; color: var(--fg-2); margin-bottom: 2px; }
-.cid .row { display: grid; grid-template-columns: 52px minmax(0,1fr) auto; align-items: center; gap: 10px; padding: 6px 0; font-size: 13.5px; }
-.cid .k { color: var(--fg-2); }
-.cid .dots { display: flex; gap: 4px; } .cid .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--c); } .cid .dots i.e { background: var(--track); }
-.cid .v { text-align: right; white-space: nowrap; } .cid .v span { color: var(--fg-2); }
+/* inversion: verdict and one row per day (lid = Clearing Index, dots = forecast air) */
+.inv-say { margin: 0; font-size: 15px; line-height: 1.45; color: var(--fg-2); } .inv-say b { font-weight: 600; color: var(--fg); }
+.inv-rows { margin-top: 2px; }
+.inv-row { display: grid; grid-template-columns: 150px minmax(0,1fr); gap: 14px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); }
+.inv-row:first-child { border-top: 0; padding-top: 4px; }
+.msvg { display: block; width: 100%; height: auto; }
+.msvg .lid { stroke-width: 1.2; stroke-dasharray: 4 3; }
+.inv-row .txt p { margin: 0; }
+.inv-row .k { font-size: 15px; font-weight: 600; color: var(--fg); margin-bottom: 2px; }
+.inv-row .s { font-size: 13.5px; line-height: 1.4; color: var(--fg-2); }
+.inv-row .s .dot { width: 8px; height: 8px; display: inline-block; margin-right: 6px; vertical-align: 0; }
+.inv-row .est { color: var(--fg-2); opacity: .8; }
+.inv-row .act { color: var(--fg); }
+.inv-src { margin: 2px 0 0; font-size: 12.5px; color: var(--fg-2); }
+.msvg line, .msvg path { vector-effect: non-scaling-stroke; }
+/* across the valley: desktop only */
+.a-map { display: none; }
+.vmap .vpin { position: absolute; transform: translate(-50%, -50%); min-width: 30px; height: 30px; padding: 0 7px; border-radius: 15px; border: 2px solid var(--map-edge); background: var(--c); color: #fff; font: 600 13px "Instrument Sans", sans-serif; cursor: pointer; box-shadow: 0 1px 3px rgba(20,33,48,.25); }
+.vmap .vpin.dk { color: #142130; }
+.vmap .vpin[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--map-land), 0 0 0 4px var(--fg); z-index: 2; cursor: default; }
+.vmap .vnm { position: absolute; left: 50%; top: calc(100% + 3px); transform: translateX(-50%); font-size: 11.5px; font-weight: 500; color: var(--fg); white-space: nowrap; pointer-events: none; text-shadow: 0 0 3px var(--map-land), 0 0 3px var(--map-land); }
+.vmap .vnm.r { left: calc(100% + 5px); top: 50%; transform: translateY(-50%); }
+.vmap .vnm.l { left: auto; right: calc(100% + 5px); top: 50%; transform: translateY(-50%); }
+.vsay { margin: 0; font-size: 14px; line-height: 1.45; color: var(--fg-2); } .vsay b { font-weight: 600; color: var(--fg); }
+.vsrc { margin: 0; font-size: 12.5px; color: var(--fg-2); }
+#vmap { display: flex; flex-direction: column; gap: 10px; }
+#mmeta { display: flex; gap: 14px; }
+.mc { padding: 0; border: 0; background: none; font: inherit; font-size: 13px; color: var(--fg-2); cursor: pointer; }
+.mc[aria-pressed="true"] { color: var(--fg); font-weight: 600; }
 /* ozone and smoke sparklines as dots */
 .spark .sd { fill: var(--c); opacity: .55; }
 /* 3-day outlook */
@@ -470,7 +460,12 @@ h1.aqi { font-size: 14px; font-weight: 400; }
   .side, .mainc { gap: 34px; }
   .dscale i { width: 8px; height: 8px; } .dscale i.me { width: 17px; height: 17px; }
   #hero:has(> .empty) { min-height: 460px; }
-  .cid { max-width: 440px; }
+  .inv-rows { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0 32px; }
+  .inv-row { grid-template-columns: 1fr; align-items: start; gap: 10px; padding: 4px 0 0; border-top: 0; }
+  .inv-row .fig { max-width: 300px; }
+  .a-map { display: flex; }
+  .side { position: static; }
+  .inv-src { margin-top: 10px; }
 }
 
 /* ---------- feedback ask: a small card, once, on a second day's visit ---------- */
@@ -502,9 +497,9 @@ h1.aqi { font-size: 14px; font-weight: 400; }
     <div class="side">
       <section class="hero" id="hero" aria-label="Current air quality"><div class="empty">Loading…</div></section>
       <div class="stats" id="stats"></div>
-      <section class="sec a-days">
-        <div class="head"><div class="l"><h2>Official forecast</h2></div><a class="meta mlink" id="daq-link" href="https://air.utah.gov/forecast.php?id=slc" target="_blank" rel="noopener">Utah DAQ ↗</a></div>
-        <div class="tiles" id="days"></div>
+      <section class="sec a-map">
+        <div class="head"><div class="l"><h2>Across the valley</h2></div><div class="meta" id="mmeta"></div></div>
+        <div id="vmap"></div>
       </section>
     </div>
     <div class="mainc">
@@ -516,19 +511,13 @@ h1.aqi { font-size: 14px; font-weight: 400; }
         <div class="head"><div class="l"><h2>Inversion</h2><button class="info" id="ival" type="button" aria-label="How to read the valley"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 7.4v3.4"/><circle cx="8" cy="5.1" r=".5" fill="currentColor"/></svg></button></div><div class="meta" id="vmeta"></div></div>
         <div id="valley"></div>
       </section>
-      <div class="pair">
-        <section class="sec a-conds">
-          <div class="head"><div class="l"><h2>Ozone &amp; smoke</h2></div><div class="meta">Next 24 hours</div></div>
-          <div class="tiles" id="conds"></div>
-        </section>
-      </div>
       <section class="sec a-trend">
         <div class="head"><div class="l"><h2>3-day outlook</h2><button class="info" id="i3" type="button" aria-label="About this chart"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 7.4v3.4"/><circle cx="8" cy="5.1" r=".5" fill="currentColor"/></svg></button></div><div class="meta" id="unit"></div></div>
         <div class="seg" role="group" aria-label="Metric">
           <button type="button" data-m="pm" aria-pressed="true">PM2.5</button>
           <button type="button" data-m="o3" aria-pressed="false">Ozone</button>
         </div>
-        <p class="tnote">Timing only. For how bad a day will be, use the <b>official forecast</b>.</p>
+        <p class="tnote">Timing only. For how bad a day will be, use the <a class="mlink daq-link" href="https://air.utah.gov/forecast.php?id=slc" target="_blank" rel="noopener">Utah DAQ forecast ↗</a></p>
         <div class="legend" id="legend"></div>
         <div class="chart" id="chart"></div>
       </section>
@@ -577,7 +566,7 @@ h1.aqi { font-size: 14px; font-weight: 400; }
         <p><b>CAMS calibration.</b> CAMS is a coarse global model and often misreads the valley. Its PM2.5 is scaled by how it compared with your chosen station over the last 24 hours<span id="cal"></span>.</p>
         <p><b>Inversion and trapped air.</b> An inversion is a lid of warm air that traps cold air and pollution in the valley. Utah measures how well the valley can flush that out with the Clearing Index: mixing depth in hundreds of feet, multiplied by the wind through that layer in knots. NWS and Utah DAQ treat under 500 as poor ventilation, 500 to 1,000 as moderate and 1,000 or more as excellent. Open burning is restricted below 500 under Utah rule R307-202, which also uses 250 as its lowest winter cut-off.</p>
         <p><b>Two separate signals.</b> The AQI says what is in the air now. The Clearing Index says how fast new pollution can build. After a storm the air is usually clean even when high pressure has already dropped the Clearing Index, and it typically takes a few days of traffic and heating for pollution to build back up. So a low index over clean air only gets a quiet note. The Inversion tile reads <b>not yet</b> while the air is clean, <b>building</b> when the index is under 500 and the air is still good but more than 3 AQI points above its 24-hour average, <b>active</b> once the air is moderate or worse, <b>lifting</b> when the index is 500 or more and the air is unhealthy or improving from moderate, and <b>none</b> otherwise.</p>
-        <p><b>Official versus estimated.</b> The Inversion tile and the solid steps on the Inversion chart are the official NWS daily values. The hourly strip and the dashed line are this page's own estimate from model mixing height and wind about 80 m up. That wind is weaker than the NWS transport wind, so each day is scaled to match the official afternoon value: the model gives the shape through the day, NWS sets the level.</p>
+        <p><b>Official versus estimated.</b> The lid, the trapped or mixing words and the lid heights in the Inversion section are the official NWS daily values. If NWS hasn't issued a day, the page estimates it from model mixing height and wind about 80 m up, scaled to match the official values, and the source line names the estimated days. The air dots use the Utah DAQ daily forecast, or NOAA's hourly forecast averaged over the day, marked as an estimate.</p>
         <p><b>Best time outside.</b> The two-hour window with the lowest forecast PM2.5 that starts between 6 AM and 8 PM.</p>
         <p><b>Smoke and ozone levels.</b> Smoke is Light from 2 µg/m³, Moderate from 10 and Heavy from 35. Ozone is Moderate from 55 ppb, High from 71 and Very high from 86.</p>
         <p><b>Weather.</b> Conditions, highs and lows, and rain or snow chances come from the GFS weather model through Open-Meteo. Alerts like winter storm warnings or air quality alerts come straight from the National Weather Service. A storm or strong wind is usually what clears an inversion, so when one is likely in the next few days the page says so.</p>
@@ -741,9 +730,23 @@ function ciToday() {
   const day = hrs.filter(p => { const h = new Date(p.t).getHours(); return h >= 12 && h <= 17; });
   return { ci: Math.max(...(day.length ? day : hrs).map(p => p.ci)), official: false, when: "" };
 }
-function smokePeak() {
+function smokeAhead() {
   const now = Date.now(), sm = ((V.noaa && V.noaa.smoke && V.noaa.smoke.series) || []).map(r => ({ t: new Date(r.t).getTime(), v: r.v })).filter(p => p.v != null && p.t >= now && p.t <= now + 24 * HOUR);
-  return sm.length ? Math.max(...sm.map(p => p.v)) : null;
+  return sm.length ? sm.reduce((a, b) => b.v > a.v ? b : a) : null;
+}
+const smokePeak = () => { const s = smokeAhead(); return s ? s.v : null; };
+/* Smoke and ozone only get a line when they matter, so a normal day stays quiet.
+   Smoke is NOAA's wildfire smoke forecast (µg/m³); ozone is NOAA's hourly forecast against the EPA ozone bands (ppb). */
+function smokeOzoneNotes() {
+  const notes = [], now = Date.now(), at = t => when(new Date(t)) === "overnight" ? "overnight" : "around " + when(new Date(t));
+  const s = smokeAhead();
+  if (s && s.v >= 2) notes.push(`${s.v < 10 ? "Light" : s.v < 35 ? "Moderate" : "Heavy"} wildfire smoke is forecast, thickest ${at(s.t)}.`);
+  const o3 = hourlyO3().filter(p => p.v != null && p.t >= now && p.t <= now + 24 * HOUR);
+  if (o3.length) { const pk = o3.reduce((a, b) => b.v > a.v ? b : a);
+    if (pk.v >= 71) { const aft = new Date(pk.t).getHours() >= 11 && new Date(pk.t).getHours() <= 19;
+      notes.push(`Ozone runs ${pk.v >= 86 ? "very high" : "high"} ${at(pk.t)}.${aft ? " Mornings are better for hard exercise." : ""}`); }
+    else if (pk.v >= 55) notes.push(`Ozone rises to moderate levels ${at(pk.t)}.`); }
+  return notes;
 }
 // Inversion tile word, its level (1-4), an optional quiet note under the headline, and an optional
 // headline sentence [before, bold, after]. A low Clearing Index over clean air is not an air quality
@@ -832,7 +835,7 @@ function hourlyO3() { const n = V.noaa || {}; return blend(n.o3 && n.o3.series, 
 function next24() {
   const { p } = hourlyPM(), byH = new Map(p.map(x => [hk(x.t), x]));
   const met = new Map(((V.met && V.met.series) || []).filter(r => r.blh_m != null).map(r => [hk(new Date(r.t).getTime()), r]));
-  const s = hk(Date.now());
+  const s = hk(Date.now()) + 1; // next hour on: the hero is the only "now" on the page
   return Array.from({ length: 24 }, (_, i) => { const x = byH.get(s + i); return { h: s + i, t: (s + i) * HOUR, v: x ? x.v : undefined, raw: x ? x.raw : undefined, m: met.get(s + i) }; });
 }
 function bestWorst(hours) {
@@ -894,15 +897,9 @@ function syncUrl() {
 }
 function stnAqi(s) { const ser = s.series || [], nc = nowcast(ser.map(r => r.pm25)), last = [...ser].reverse().find(r => r.pm25 != null), c = nc ?? (last && last.pm25); return c == null ? null : pmAqi(c); }
 
-const picker = $("picker");
-function openPicker() { const st = home(); PICK = SEL; PCOUNTY = st ? st.county : "slc"; drawPicker(); picker.showModal(); }
-function drawPicker() {
-  const ok = D.stations.filter(reporting), counties = Object.keys(COUNTY).filter(c => ok.some(s => s.county === c));
-  if (!counties.includes(PCOUNTY)) PCOUNTY = counties[0] || "slc";
-  const seg = $("pk-seg"); seg.textContent = ""; seg.style.display = counties.length > 1 ? "" : "none";
-  for (const c of counties) { const b = el("button", "", `${COUNTY[c]} · ${ok.filter(s => s.county === c).length}`); b.type = "button"; b.setAttribute("aria-pressed", c === PCOUNTY);
-    b.addEventListener("click", () => { PCOUNTY = c; drawPicker(); }); seg.appendChild(b); }
-  const list = ok.filter(s => s.county === PCOUNTY), M = MAPS[PCOUNTY], [x0, x1, y0, y1] = M.ext;
+// the simplified valley map (water, hills, freeways, towns), shared by the picker and the desktop map
+function mapSvg(county, towns = true) {
+  const M = MAPS[county], [x0, x1, y0, y1] = M.ext;
   const W = 1000, H = Math.round(W * (y1 - y0) / ((x1 - x0) * Math.cos((y0 + y1) / 2 * Math.PI / 180)));
   const X = lon => (lon - x0) / (x1 - x0) * W, Y = lat => (y1 - lat) / (y1 - y0) * H, P = pts => pts.map(([a, b]) => X(a).toFixed(1) + "," + Y(b).toFixed(1)).join(" ");
   const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": M.alt });
@@ -911,9 +908,53 @@ function drawPicker() {
   for (const [w, pts] of M.roads) { svg.appendChild(S("polyline", { points: P(pts), fill: "none", stroke: "var(--map-edge)", "stroke-width": w + 7, "stroke-linecap": "round", "stroke-linejoin": "round" }));
     svg.appendChild(S("polyline", { points: P(pts), fill: "none", stroke: "var(--map-road)", "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round" })); }
   for (const [t, a, b, anchor, kind] of M.labels) {
+    if ((kind === "dot" || kind === "road") && !towns) continue; // the desktop map keeps only terrain names, so station names stay readable
     if (kind === "dot") svg.appendChild(S("circle", { cx: X(a), cy: Y(b), r: 5.5, class: "town" }));
     const dx = kind === "dot" ? (anchor === "end" ? -12 : anchor === "start" ? 12 : 0) : 0, dy = kind === "dot" && anchor === "middle" ? 26 : kind === "dot" ? 7 : 0;
     const tx = S("text", { x: X(a) + dx, y: Y(b) + dy, "text-anchor": anchor, class: kind || "terrain" }); tx.textContent = t; svg.appendChild(tx); }
+  return { svg, X, Y, W, H };
+}
+/* ============================================================ across the valley (desktop only)
+   Every reporting station's AQI on the map, so you can see whether it's your neighborhood or the whole valley.
+   Click a pin to switch stations. Hidden on phones, where the map stays behind the station button. */
+let MCOUNTY = null;
+const VSIDE = { rp: "r", ut: "l" }; // Rose Park and Utah Tech Center sit close together, so their names go to the side
+function switchStation(id) { WANT = id; store.set(id); FIRST = false; track(`station-picked/${id}`, "Station picked"); renderAll(); }
+function renderValleyMap() {
+  const host = $("vmap"), meta = $("mmeta"); host.textContent = ""; meta.textContent = "";
+  const ok = D.stations.filter(reporting), counties = Object.keys(COUNTY).filter(c => ok.some(s => s.county === c)), st = home();
+  if (!ok.length) { host.appendChild(el("div", "empty", "Station data unavailable right now.")); return; }
+  if (!MCOUNTY || !counties.includes(MCOUNTY)) MCOUNTY = st && counties.includes(st.county) ? st.county : counties[0];
+  if (counties.length > 1) for (const c of counties) { const b = el("button", "mc", c === "slc" ? "Salt Lake" : "Utah County"); b.type = "button";
+    b.setAttribute("aria-pressed", c === MCOUNTY); b.addEventListener("click", () => { MCOUNTY = c; renderValleyMap(); }); meta.appendChild(b); }
+  const list = ok.filter(s => s.county === MCOUNTY).map(s => ({ s, aqi: stnAqi(s) })), { svg, X, Y, W, H } = mapSvg(MCOUNTY, false);
+  const map = el("div", "map vmap"); map.appendChild(svg);
+  for (const { s, aqi } of list) { const cat = aqiCat(aqi ?? 0), on = st && s.id === st.id;
+    const pin = el("button", "vpin" + (cat.i === 2 || cat.i === 3 ? " dk" : ""), aqi ?? "—"); pin.type = "button";
+    pin.style.setProperty("--c", qv(cat.i)); pin.style.left = X(s.lon) / W * 100 + "%"; pin.style.top = Y(s.lat) / H * 100 + "%";
+    pin.setAttribute("aria-pressed", !!on); pin.setAttribute("aria-label", `${s.name}, AQI ${aqi ?? "unknown"}${on ? ", your station" : ""}`); pin.title = s.name;
+    const nm = el("span", "vnm" + (VSIDE[s.id] ? " " + VSIDE[s.id] : ""), s.name); nm.setAttribute("aria-hidden", "true"); pin.appendChild(nm);
+    pin.addEventListener("click", () => { if (!on) switchStation(s.id); }); map.appendChild(pin); }
+  // one line that answers "is it just here?"
+  const known = list.filter(x => x.aqi != null), say = el("p", "vsay");
+  if (known.length > 1) { const lo = known.reduce((a, b) => b.aqi < a.aqi ? b : a), hi = known.reduce((a, b) => b.aqi > a.aqi ? b : a);
+    const cl = aqiCat(lo.aqi), ch = aqiCat(hi.aqi);
+    if (cl.i === ch.i) say.append(el("b", "", `${cl.name} across the valley.`), ` ${known.length} stations, from ${lo.aqi} at ${lo.s.name} to ${hi.aqi} at ${hi.s.name}.`);
+    else say.append(el("b", "", `Worst at ${hi.s.name}, ${hi.aqi}.`), ` Best at ${lo.s.name}, ${lo.aqi}.`);
+  }
+  host.append(map); if (say.childNodes.length) host.append(say);
+  host.appendChild(el("p", "vsrc", "Utah DAQ stations, latest reading · click a station to switch"));
+}
+
+const picker = $("picker");
+function openPicker() { const st = home(); PICK = SEL; PCOUNTY = st ? st.county : "slc"; drawPicker(); picker.showModal(); }
+function drawPicker() {
+  const ok = D.stations.filter(reporting), counties = Object.keys(COUNTY).filter(c => ok.some(s => s.county === c));
+  if (!counties.includes(PCOUNTY)) PCOUNTY = counties[0] || "slc";
+  const seg = $("pk-seg"); seg.textContent = ""; seg.style.display = counties.length > 1 ? "" : "none";
+  for (const c of counties) { const b = el("button", "", `${COUNTY[c]} · ${ok.filter(s => s.county === c).length}`); b.type = "button"; b.setAttribute("aria-pressed", c === PCOUNTY);
+    b.addEventListener("click", () => { PCOUNTY = c; drawPicker(); }); seg.appendChild(b); }
+  const list = ok.filter(s => s.county === PCOUNTY), { svg, X, Y, W, H } = mapSvg(PCOUNTY);
   const map = $("pk-map"); map.textContent = ""; map.appendChild(svg);
   const box = $("pk-list"); box.textContent = "";
   const choose = id => { PICK = id; drawPicker(); };
@@ -1128,6 +1169,7 @@ function renderHero() {
   const stormNote = storm && `${storm.kind === "snow" ? "Snow" : storm.kind === "wind" ? "Strong wind" : "A storm"} ${storm.day} ${STATE.word === "Not yet" ? "should keep pollution from building up" : "could help clear the valley"}.`;
   if (STATE && STATE.note && !(stormNote && STATE.word === "Not yet")) host.appendChild(el("p", "note", STATE.note));
   if (stormNote) host.appendChild(el("p", "note", stormNote));
+  for (const n of smokeOzoneNotes()) host.appendChild(el("p", "note", n));
   if (NOTE) host.appendChild(el("p", "note", NOTE));
 
   const o3 = rev.find(x => x.o3 != null);
@@ -1140,147 +1182,111 @@ function renderHero() {
   renderWx(stats);
 }
 
-/* ============================================================ valley cross-section */
+/* ============================================================ inversion: one row per day
+   Two signals, two channels. The dashed lid is the NWS Clearing Index (is the air trapped?), drawn in
+   neutral ink. The dots are the air: color is the forecast AQI category, density is how much pollution.
+   So sparse green dots under a lid read as "trapped, but still clean". */
+function invDays() {
+  const today = ymd(new Date()), met = (V.met && V.met.series) || [], out = [];
+  const off = ((D.clearing && D.clearing.days) || []).filter(d => d.index != null && d.date >= today);
+  for (let k = 0; k < 3; k++) {
+    const dt = new Date(); dt.setHours(12, 0, 0, 0); dt.setDate(dt.getDate() + k); const key = ymd(dt);
+    const o = off.find(d => d.date === key);
+    let day = null;
+    if (o) day = { key, dt, ci: o.index, plus: o.plus, ft: o.mixing_ft_asl, official: true };
+    else { const pm = met.filter(r => r.t.slice(0, 10) === key && +r.t.slice(11, 13) >= 12 && +r.t.slice(11, 13) <= 17)
+        .map(r => ({ ci: ciOf(r), ft: r.blh_m == null ? null : r.blh_m * 3.28084 })).filter(p => p.ci != null);
+      if (pm.length) { const b = pm.reduce((a, p) => p.ci > a.ci ? p : a); day = { key, dt, ci: b.ci, ft: b.ft, official: false }; } }
+    if (day) { Object.assign(day, invAir(key)); out.push(day); }
+  }
+  return out;
+}
+// the air for one day: Utah DAQ's official daily call, else NOAA's hourly PM2.5 averaged over the day
+function invAir(key) {
+  for (const it of V.rss || []) {
+    const dm = it.title.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/); if (!dm || ymd(new Date(+dm[3], dm[1] - 1, +dm[2])) !== key) continue;
+    const txt = `${it.title}\n${it.description}`.toLowerCase(), m = CW.find(([w]) => txt.includes(w));
+    if (m) return { q: m[1], airEst: false, act: (txt.match(/\b(voluntary|mandatory)\b/) || [])[1] || null };
+  }
+  const hrs = ((V.noaa && V.noaa.pm25 && V.noaa.pm25.series) || []).filter(r => r.v != null && r.v > -999 && ymd(new Date(r.t)) === key);
+  if (hrs.length >= 12) { const c = pmCat(hrs.reduce((a, r) => a + r.v, 0) / hrs.length); if (c) return { q: c.i, airEst: true }; }
+  return { q: null, airEst: false };
+}
+const invTrapped = d => d.ci < 500 && (d.ft == null || d.ft < 4000);
+const airWord = q => q == null ? "" : q === 1 ? "clean" : CATS[q - 1].name.toLowerCase();
+// one line that answers "is it building or clearing": [bold, rest]
+function invVerdict(days) {
+  const last = days.length - 1, bad = invTrapped;
+  const name = i => i === 0 ? "today" : i === 1 ? "tomorrow" : days[i].dt.toLocaleDateString([], { weekday: "long" });
+  const i0 = days.findIndex(bad);
+  if (i0 < 0) return ["No lid in the forecast.", last > 0 ? ` The valley keeps mixing through ${name(last)}.` : ""];
+  const clr = days.findIndex((d, i) => i > i0 && !bad(d)), end = clr < 0 ? last : clr - 1;
+  let b = i0 === 0 ? (clr < 0 && last > 0 ? `Trapped through ${name(last)}` : "Trapped today") : `Lid sets up ${name(i0)}`;
+  if (clr >= 0) b += `, lifts ${name(clr)}`;
+  const run = days.slice(i0, end + 1), known = run.filter(d => d.q != null);
+  let rest = "";
+  if (known.length) {
+    const top = Math.max(...known.map(d => d.q)), first = known[0].q;
+    if (top === 1) rest = " The air should stay clean for now; pollution usually takes a few calm days to build.";
+    else if (first < top) rest = ` The air starts ${airWord(first)}, then builds to ${CATS[top - 1].name.toLowerCase()} by ${name(days.indexOf(known.find(d => d.q === top)))}.`;
+    else rest = ` Expect ${airWord(top)} air under it.`;
+  } else if (clr < 0 && run.length > 1) rest = " No break in the forecast yet.";
+  if (clr >= 0) { const again = days.findIndex((d, i) => i > clr && bad(d)); if (again >= 0) rest += ` The lid is back ${name(again)}.`; }
+  return [b + ".", rest];
+}
+function miniValley(d) {
+  const W = 150, H = 64, g = 58, top = 6, L = W * .3, R = W * .69, trapped = invTrapped(d);
+  const col = d.q == null ? "var(--fg-2)" : qv(d.q), gap = d.q == null ? 15 : [15, 10, 7, 5.5, 5, 5][d.q - 1], r = 1.5;
+  let s = `<svg viewBox="0 0 ${W} ${H}" class="msvg" aria-hidden="true">`;
+  if (trapped) { const y = g - Math.sqrt(Math.min(d.ft || 1500, 7000) / 7000) * (g - top);
+    if (d.q != null) s += `<rect x="0" y="${y.toFixed(1)}" width="${W}" height="${(g - y).toFixed(1)}" fill="${col}" opacity=".16"/>`;
+    for (let cy = y + gap * .7; cy < g - 2; cy += gap) for (let cx = (Math.round(cy / gap) % 2) * gap / 2 + gap / 2; cx < W; cx += gap)
+      s += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="${col}"${d.q == null ? ' opacity=".5"' : ""}/>`;
+    s += `<line x1="0" x2="${W}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" class="lid"/>`;
+  } else {
+    for (let i = 0; i < 9; i++) s += `<circle cx="${(L + (i * 37) % (R - L)).toFixed(1)}" cy="${(g - 6 - (i * 23) % (g - top - 14)).toFixed(1)}" r="${r}" fill="${col}"${d.q == null ? ' opacity=".5"' : ""}/>`;
+    s += `<path d="M${W / 2 - 22} ${top + 16}c6-8 14-8 20 0M${W / 2 - 2} ${top + 10}c6-8 14-8 20 0" class="vw"/>`;
+  }
+  s += `<polygon points="0,${g * .4} ${W * .06},${g * .3} ${W * .13},${g * .42} ${W * .2},${g * .62} ${L},${g} 0,${g}" class="mtn"/>`;
+  s += `<polygon points="${R},${g} ${W * .76},${g * .66} ${W * .83},${g * .4} ${W * .89},${g * .15} ${W * .95},${g * .24} ${W},${g * .12} ${W},${g}" class="mtn"/>`;
+  return s + `<line x1="0" x2="${W}" y1="${g}" y2="${g}" class="floor"/></svg>`;
+}
 function renderValley() {
   const host = $("valley"); host.textContent = ""; $("vmeta").textContent = "";
-  const now = Date.now(), h0 = Math.floor(now / HOUR) * HOUR;
-  const steps = ((V.met && V.met.series) || []).map(r => ({ ...r, ms: new Date(r.t).getTime() }))
-    .filter(r => r.blh_m != null && r.ms >= h0 && r.ms <= h0 + 72 * HOUR);
-  if (!steps.length || !ciToday()) { host.appendChild(el("div", "empty", "Inversion data unavailable right now.")); return; }
-  const fc = ((V.noaa && V.noaa.pm25 && V.noaa.pm25.series) || []).map(r => ({ ms: new Date(r.t).getTime(), v: r.v }));
-  const official = d => ((D.clearing && D.clearing.days) || []).find(x => x.date === d && x.index != null);
-  // the Clearing Index for the chosen hour, with its scale right under the number
-  const ci = el("div", "ci"), lab = el("div", "ci-l"), row = el("div", "ci-v"), num = el("span", "n"), word = el("span", "w"), srcE = el("span", "s");
-  const sc = el("div", "dscale"), key = el("div", "ci-k"); sc.setAttribute("role", "img");
-  key.setAttribute("aria-hidden", "true"); key.innerHTML = "<span>Very poor<br>0–249</span><span>Poor<br>250–499</span><span>Moderate<br>500–999</span><span>Excellent<br>1,000+</span>";
-  row.append(num, word, srcE); ci.append(lab, row, sc, key);
-  const ciDots = v => { sc.textContent = "";
-    const f = v < 250 ? .25 * v / 250 : v < 500 ? .25 + .25 * (v - 250) / 250 : v < 1000 ? .5 + .25 * (v - 500) / 500 : .75 + .25 * Math.min(1, (v - 1000) / 1000), m = Math.min(31, Math.floor(f * 32));
-    for (let k = 0; k < 32; k++) { const i = el("i", k === m ? "me" : k < m ? "on" : ""); i.style.setProperty("--c", qv([4, 3, 2, 1][k >> 3])); sc.appendChild(i); }
-    sc.setAttribute("aria-label", `Clearing Index scale: under 250 very poor, 250 to 499 poor, 500 to 999 moderate, 1,000 and up excellent. This hour is ${ciCat(v)[2]}.`); };
-  const fig = el("div", "valley"), cap = el("div", "vcap");
-  const ctl = el("div", "vctl"), strip = el("div", "vstrip"), slider = document.createElement("input"), ticks = el("div", "vticks");
-  slider.type = "range"; slider.min = 0; slider.max = steps.length - 1; slider.value = 0; slider.className = "vslide";
-  slider.setAttribute("aria-label", "Time, over the next three days");
-  steps.forEach(r => { const i = el("i"); i.style.opacity = mixOp(ciOf(r)); strip.appendChild(i); });
-  steps.forEach((r, i) => { const d = new Date(r.ms); if (d.getHours() === 0) { const t = el("span", "", d.toLocaleDateString([], { weekday: "short" })); t.style.left = (i / (steps.length - 1) * 100) + "%"; ticks.appendChild(t); } });
-  ctl.append(strip, slider, ticks);
-  const draw = i => {
-    const r = steps[i], isNow = i === 0, d = new Date(r.ms), dayK = r.t.slice(0, 10), off = official(dayK);
-    const v = isNow ? ciToday().ci : off ? off.index : ciOf(r), ft = r.blh_m * 3.28084, trapped = v != null && v < 500 && ft < 4000;
-    const f = fc.find(p => Math.abs(p.ms - r.ms) < HOUR / 2), col = isNow || !f || f.v == null ? qv(+(document.documentElement.dataset.q || 1)) : qv(pmCat(f.v).i);
-    const exact = isNow ? ciToday().official : !!off;
-    lab.textContent = ""; lab.append(el("b", "", isNow ? "Now" : fDH(d)), " · Clearing Index");
-    num.textContent = "";
-    if (v == null) num.textContent = "—";
-    else if (v >= 1000) num.textContent = "1,000+";
-    else if (exact) num.textContent = Math.round(v).toLocaleString();
-    else { num.appendChild(el("small", "", "about ")); num.append(ciFmt(v)); }
-    const lv = v == null ? 1 : ciCat(v)[1]; word.textContent = v == null ? "" : ciCat(v)[2][0].toUpperCase() + ciCat(v)[2].slice(1); word.style.color = `var(--q${lv}t)`;
-    srcE.textContent = v == null ? "" : exact ? (isNow ? "NWS official" : "NWS daily value") : "model estimate";
-    if (v != null) ciDots(v);
-    fig.innerHTML = valleySvg(trapped, ft, col, Math.max(300, Math.round(host.clientWidth || 354)));
-    fig.classList.toggle("open", !trapped);
-    cap.textContent = "";
-    if (isNow) { const w = STATE ? STATE.word : ciCat(v)[0];
-      const why = trapped && STATE && STATE.word === "Not yet" ? "There's a lid, but the air under it is still clean. It usually takes a few calm days for pollution to build up."
-        : trapped ? "Warm air above is acting like a lid, so pollution builds up under it until wind or a storm mixes it out."
-        : v >= 1000 ? "Strong mixing and wind are carrying pollution up and out of the valley." : "Weak mixing, but the air isn't trapped right now.";
-      cap.append(dot(qv(STATE ? STATE.lvl : ciCat(v)[1])), el("b", "", w + "."), " " + why);
-    } else cap.append(el("b", "", trapped ? "Still trapped. " : v >= 1000 ? "Clearing out. " : "Mixing. "), trapped ? "The lid holds, so pollution keeps building." : v >= 1000 ? "Wind and mixing carry pollution out of the valley." : "No lid, though mixing is weak.");
-  };
-  slider.addEventListener("input", () => draw(+slider.value));
-  // one official number a day from NWS, as a row of ten dots (one per 100)
-  const days = ((D.clearing && D.clearing.days) || []).filter(d => d.index != null && d.date >= ymd(new Date())).slice(0, 4), cid = el("div", "cid");
-  if (days.length) { cid.appendChild(el("div", "cid-h", "Daily, from the National Weather Service"));
-    for (const d of days) { const rw = el("div", "row"), dt = new Date(d.date + "T12:00"), k = d.date === ymd(new Date()) ? "Today" : dt.toLocaleDateString([], { weekday: "short" });
-      const dots = el("span", "dots"), n = Math.max(1, Math.round(Math.min(d.index, 1000) / 100)); dots.setAttribute("aria-hidden", "true");
-      for (let j = 0; j < 10; j++) { const i = el("i", j < n ? "" : "e"); i.style.setProperty("--c", qv(ciCat(d.index)[1])); dots.appendChild(i); }
-      const val = el("span", "v"); val.append(el("b", "", d.index >= 1000 ? "1,000+" : d.index.toLocaleString()), " ", el("span", "", ciCat(d.index)[2]));
-      rw.append(el("span", "k", k), dots, val); cid.appendChild(rw); } }
-  host.append(ci, fig, ctl, cap, cid); draw(0);
-}
-function valleySvg(trapped, ft, col, W = 354) {
-  const H = 150, g = 126, top = 14, scale = f => g - Math.sqrt(Math.min(f, 7000) / 7000) * (g - top); // square root, so low lids stay visible
-  // mountains keep their shape at each edge; the valley floor stretches with the screen
-  const k = Math.min(1.8, Math.sqrt(W / 354)), L = x => x * k, Rt = x => W - (354 - x) * k, C = W / 2;
-  const oq = [[0,52],[14,46],[30,58],[44,48],[60,74],[78,98],[96,118],[104,g],[0,g]].map(([x, y]) => `${L(x)},${y}`).join(" ");
-  const wa = [[232,g],[246,104],[262,76],[276,60],[290,30],[306,40],[318,22],[334,34],[354,26],[354,g]].map(([x, y]) => `${Rt(x)},${y}`).join(" ");
-  const st = home(), ftR = Math.max(100, Math.round(ft / 100) * 100);
-  let svg = `<svg viewBox="0 0 ${W} ${H}" class="vsvg" role="img" aria-label="${trapped ? `A lid of warm air about ${ftR} feet up traps pollution near the valley floor` : "No lid; air is mixing"}">`;
-  if (trapped) { const y = scale(ft);
-    svg += `<rect x="0" y="${y.toFixed(1)}" width="${W}" height="${(g - y).toFixed(1)}" fill="${col}" opacity=".22"/>`;
-    svg += Array.from({ length: Math.round(26 * W / 354) }, (_, i) => `<circle cx="${(i * 37) % (W - 24) + 12}" cy="${(y + 5 + (i * 13) % Math.max(4, g - y - 9)).toFixed(1)}" r="1.4" fill="${col}" opacity=".75"/>`).join("");
-    svg += `<polygon points="${oq}" class="mtn"/><polygon points="${wa}" class="mtn"/><line x1="0" x2="${W}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" class="lid"/>`;
-    svg += `<text x="${C}" y="${(y - 7).toFixed(1)}" text-anchor="middle" class="vl">Lid about ${ftR.toLocaleString()} ft up</text>`;
-  } else svg += `<polygon points="${oq}" class="mtn"/><polygon points="${wa}" class="mtn"/><path d="M${C - 27} 46c8-10 18-10 26 0M${C - 1} 38c8-10 18-10 26 0" class="vw"/><text x="${C}" y="22" text-anchor="middle" class="vl">No lid · air is mixing</text>`;
-  svg += `<line x1="0" x2="${W}" y1="${g}" y2="${g}" class="floor"/><circle cx="${C - 9}" cy="${g}" r="4.5" fill="${col}" stroke="var(--bg)" stroke-width="2"/>`;
-  return svg + `<text x="${C - 9}" y="${g + 17}" text-anchor="middle" class="vs">${st ? st.name : ""}</text><text x="6" y="${g + 17}" class="vs">Oquirrhs</text><text x="${W - 6}" y="${g + 17}" text-anchor="end" class="vs">Wasatch</text></svg>`;
+  const days = invDays();
+  if (!days.length) { host.appendChild(el("div", "empty", "Inversion data unavailable right now.")); return; }
+  const [bold, rest] = invVerdict(days), say = el("p", "inv-say"); say.append(el("b", "", bold), rest);
+  const list = el("div", "inv-rows");
+  const fmt = d => d.ci >= 1000 ? "1,000+" : d.official ? Math.round(d.ci).toLocaleString() : "about " + ciFmt(d.ci);
+  const ftR = d => (Math.round(d.ft / 100) * 100).toLocaleString();
+  const dayName = (d, i) => i === 0 ? "Today" : d.dt.toLocaleDateString([], { weekday: "short" });
+  days.forEach((d, i) => {
+    const trapped = invTrapped(d);
+    const lidTxt = trapped ? (d.ft ? `Trapped, lid at ${ftR(d)} ft` : "Trapped under a lid") : d.ci < 500 ? "Weak mixing, no lid" : d.ci < 1000 ? "Some mixing, no lid" : "Mixing well, no lid";
+    const air = el("p", "s");
+    if (d.q == null) air.textContent = "Air forecast not out yet";
+    else { air.append(dot(qv(d.q)), `Air ${CATS[d.q - 1].name.toLowerCase()}`); if (d.airEst) air.append(el("span", "est", " · estimate")); }
+    const row = el("div", "inv-row"), fig = el("div", "fig"), txt = el("div", "txt");
+    fig.innerHTML = miniValley(d); txt.append(el("p", "k", dayName(d, i)), el("p", "s", lidTxt), air);
+    if (d.act) txt.append(el("p", "s act", d.act === "mandatory" ? "Mandatory no-burn day" : "Voluntary no-burn day"));
+    row.setAttribute("role", "img");
+    row.setAttribute("aria-label", `${i === 0 ? "Today" : d.dt.toLocaleDateString([], { weekday: "long" })}: ${lidTxt.toLowerCase()}. ${d.q == null ? "Air forecast not out yet" : "Air " + CATS[d.q - 1].name.toLowerCase() + (d.airEst ? ", estimated" : "")}.`);
+    row.append(fig, txt); list.appendChild(row);
+  });
+  const lidEst = days.filter(d => !d.official).map(d => d.dt.toLocaleDateString([], { weekday: "short" }));
+  const src = el("p", "inv-src", `Lid from the National Weather Service${lidEst.length ? ` (${lidEst.join(", ")} estimated)` : ""} · air from the `), daq = el("a", "mlink daq-link", "Utah DAQ forecast ↗");
+  daq.href = daqUrl(); daq.target = "_blank"; daq.rel = "noopener"; src.append(daq); if (days.some(d => d.airEst)) src.append(" and NOAA");
+  host.append(say, list, src);
+  $("ival").dataset.info = "The dashed line is the lid: warm air that traps pollution in the valley. It comes from the National Weather Service Clearing Index, which measures how well the valley can flush out pollution (mixing depth times wind). "
+    + "Under 500 the air is trapped and the lid is drawn at the forecast afternoon mixing height; 500 to 999 is some mixing, and 1,000 or more is mixing well. "
+    + `This forecast: ${days.map((d, i) => `${dayName(d, i)} ${fmt(d)}`).join(", ")}. `
+    + "The dots are the air: their color is the Utah DAQ daily forecast (NOAA's hourly forecast where DAQ hasn't issued one), and more dots means more pollution. Clean air under a lid is common at first, because pollution usually takes a few calm days to build.";
 }
 
 /* ============================================================ forecast */
 const CW = [["unhealthy for sensitive", 3], ["usg", 3], ["very unhealthy", 5], ["hazardous", 6], ["unhealthy", 4], ["moderate", 2], ["good", 1]];
-function renderDays() {
-  const st = home(); $("daq-link").href = `https://air.utah.gov/forecast.php?id=${st && st.county === "utah" ? "ln" : "slc"}`;
-  const host = $("days"); host.textContent = "";
-  const rss = V.rss || [];
-  if (!rss.length) { host.appendChild(el("div", "empty", "DAQ forecast unavailable right now.")); return; }
-  const today = new Date(); today.setHours(0, 0, 0, 0);
-  for (const it of rss.slice(0, 3)) {
-    const txt = `${it.title}\n${it.description}`.toLowerCase();
-    const m = CW.find(([w]) => txt.includes(w)), act = (txt.match(/\b(unrestricted|voluntary|mandatory)\b/) || [])[1];
-    const dm = it.title.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/), dt = dm ? new Date(+dm[3], dm[1] - 1, +dm[2]) : new Date(NaN);
-    let label = it.title;
-    if (!isNaN(dt)) { const diff = Math.round((dt - today) / 864e5); label = diff === 0 ? "Today" : diff === 1 ? "Tomorrow" : dt.toLocaleDateString([], { weekday: "long" }); }
-    const t = el("div", "lrow day"); t.appendChild(el("div", "k", label === "Today" || label === "Tomorrow" ? label : label.slice(0, 3)));
-    if (m) { const c = CATS[m[1] - 1], q = el("div", "v"); q.append(dot(qv(c.i)), c.short); t.appendChild(q);
-      t.appendChild(el("div", "s", !act ? "" : act === "unrestricted" ? "No restrictions" : act[0].toUpperCase() + act.slice(1) + " action"));
-    } else { t.classList.add("raw"); t.appendChild(el("div", "s", it.description)); }
-    const wd = !isNaN(dt) && metDaily().find(d => d.d === ymd(dt));
-    if (wd && wd.hi != null) { const [ic, word] = wxOf(wd.code), line = el("div", "w"); if (ic) line.appendChild(wIcon(ic === "moon" ? "sun" : ic));
-      line.append(`${Math.round(wd.hi)}°/${Math.round(wd.lo)}°`);
-      if (wd.precip_pct != null && wd.precip_pct >= 30) line.append(` · ${wd.precip_pct}%`);
-      line.setAttribute("aria-label", `${word}, high ${Math.round(wd.hi)}, low ${Math.round(wd.lo)}${wd.precip_pct >= 30 ? `, ${wd.precip_pct}% chance of ${isSnow(wd.code, wd.hi) ? "snow" : "rain"}` : ""}`); t.appendChild(line); }
-    host.appendChild(t);
-  }
-}
-
-/* ============================================================ conditions */
-const IC = {
-  layers: '<path d="M2 5.5h12M2 8h12M2 10.5h12"/>',
-  smoke: '<path d="M3 11c1.5 0 1.5-2 3-2s1.5 2 3 2 1.5-2 3-2M4 6.5c1.2 0 1.2-1.6 2.4-1.6S7.6 6.5 8.8 6.5 10 4.9 11.2 4.9"/>',
-  sun: '<circle cx="8" cy="8" r="2.6"/><path d="M8 1.8v1.5M8 12.7v1.5M1.8 8h1.5M12.7 8h1.5M3.6 3.6l1 1M11.4 11.4l1 1M3.6 12.4l1-1M11.4 4.6l1-1"/>',
-};
-function spark(pts, lims, max) {
-  // tiny 24-hour dot line; dashed guide where the pollutant starts to matter
-  const W = 96, H = 26, n = pts.length; if (n < 2) return null;
-  const mx = Math.max(max, ...pts.map(p => p.v)) * 1.1, X = i => 2 + i / (n - 1) * (W - 4), Y = v => H - 3 - v / mx * (H - 6);
-  const pk = pts.reduce((a, p, i) => p.v > pts[a].v ? i : a, 0);
-  const sv = S("svg", { viewBox: `0 0 ${W} ${H}`, class: "spark", "aria-hidden": "true" });
-  sv.innerHTML = lims.filter(l => l < mx).map(l => `<line x1="0" x2="${W}" y1="${Y(l).toFixed(1)}" y2="${Y(l).toFixed(1)}" class="sg"/>`).join("")
-    + pts.map((p, i) => i === pk ? "" : `<circle cx="${X(i).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="1.5" class="sd"/>`).join("")
-    + `<circle cx="${X(pk).toFixed(1)}" cy="${Y(pts[pk].v).toFixed(1)}" r="2.4" class="sp"/>`;
-  return sv;
-}
-function renderConds() {
-  const host = $("conds"); host.textContent = "";
-  const now = Date.now();
-  const add = (k, v, s, lvl, sv) => { const d = el("div", "lrow cond"), vv = el("div", "v");
-    if (lvl) { const dt = dot(qv(lvl)); dt.setAttribute("aria-label", `level ${lvl} of 4`); vv.appendChild(dt); }
-    vv.append(v); d.append(el("div", "k", k), vv, el("div", "s", s)); if (sv) { const w = el("div", "w"); w.appendChild(sv); d.appendChild(w); }
-    d.style.setProperty("--c", qv(lvl || 1)); host.appendChild(d); };
-  // ozone first: it's the summer story, and the one people ask about
-  const o3 = hourlyO3().filter(p => p.v != null && p.t >= now && p.t <= now + 24 * HOUR);
-  if (o3.length) { const pk = o3.reduce((a, b) => b.v > a.v ? b : a);
-    const [v, lvl] = pk.v < 55 ? ["Low", 1] : pk.v < 71 ? ["Moderate", 2] : pk.v < 86 ? ["High", 3] : ["Very high", 4];
-    add("Ozone", v, `Peaks ${Math.round(pk.v)} ppb at ${fHL(new Date(pk.t))}`, lvl, spark(o3, [55, 71], 60));
-  } else add("Ozone", "—", "No data");
-  const sm = ((V.noaa && V.noaa.smoke && V.noaa.smoke.series) || []).map(r => ({ t: new Date(r.t).getTime(), v: r.v })).filter(p => p.v != null && p.t >= now && p.t <= now + 24 * HOUR);
-  if (sm.length) { const pk = Math.max(...sm.map(p => p.v));
-    const [v, lvl] = pk < 2 ? ["None expected", 1] : pk < 10 ? ["Light", 2] : pk < 35 ? ["Moderate", 3] : ["Heavy", 4];
-    add("Smoke", v, pk < 2 ? "No wildfire smoke in the forecast" : `Wildfire smoke, up to about ${r1(pk)} µg/m³`, lvl, spark(sm, [10, 35], 12));
-  } else add("Smoke", "—", "No model data");
-}
+const daqUrl = () => { const st = home(); return `https://air.utah.gov/forecast.php?id=${st && st.county === "utah" ? "ln" : "slc"}`; };
+function renderDaqLinks() { document.querySelectorAll(".daq-link").forEach(a => { a.href = daqUrl(); }); }
 
 /* ============================================================ 24h */
 function mixWord(ci) { return ci == null ? "" : ci < 250 ? "Air trapped" : ci < 500 ? "Weak mixing" : ci < 1000 ? "Some mixing" : "Mixing well"; }
@@ -1293,7 +1299,6 @@ function render24() {
   // each dot is 10 AQI on ordinary days; bigger steps keep bad days from growing a tower of dots
   const top = Math.max(...hours.map(x => x.aqi ?? 0)), step = top <= 80 ? 10 : top <= 160 ? 20 : 50;
   const rows = Math.max(6, Math.ceil(top / step)), dsz = innerWidth >= 1000 ? 9 : 7, pitch = dsz + 5;
-  bestEl.textContent = `1 dot = ${step} AQI`;
   const { best } = bestWorst(hours);
   const day = hours.map((x, i) => ({ x, i })).filter(o => o.x.v != null && new Date(o.x.t).getHours() >= 6 && new Date(o.x.t).getHours() <= 20);
   const peak = day.length ? day.reduce((a, b) => b.x.aqi > a.x.aqi ? b : a).i : -1;
@@ -1301,18 +1306,17 @@ function render24() {
   const ms = metSer(), wxAt = t => { const tt = new Date(t).getTime(); return ms.find(p => Math.abs(p.ms - tt) < HOUR / 2); };
 
   const rd = el("div", "rd"); rd.setAttribute("aria-live", "polite");
-  const grid = el("div", "hours"), under = el("div", "under"), bl = el("div", "bestl"), mix = el("div", "mixrow"), axis = el("div", "axis");
+  const grid = el("div", "hours"), under = el("div", "under"), axis = el("div", "axis");
   grid.style.height = rows * pitch + 22 + "px"; grid.style.setProperty("--d", dsz + "px");
   const cols = [];
   const show = i => {
     cols.forEach((c, k) => c.classList.toggle("sel", k === i));
     const x = hours[i], d = new Date(x.t); rd.textContent = "";
-    const r1e = el("div", "r1"), q = el("span", "q"); r1e.appendChild(el("b", "", (i === 0 ? "Now · " : "") + fDH(d)));
+    const r1e = el("div", "r1"), q = el("span", "q"); r1e.appendChild(el("b", "", fDH(d)));
     if (x.v != null) { const c = pmCat(x.v); q.append(dot(qv(c.i)), el("b", "", `AQI ${x.aqi}`), " " + c.short); } else q.append("No forecast");
     r1e.appendChild(q);
     const parts = []; if (x.v != null) parts.push(`PM2.5 ${r1(x.v)} µg/m³`);
     if (x.m && x.m.wind_mph != null) parts.push(`Wind ${Math.round(x.m.wind_mph)} mph`);
-    const ci = ciOf(x.m); if (ci != null) parts.push(mixWord(ci));
     const w = wxAt(x.t); if (w && w.precip_pct != null && w.precip_pct >= 40) parts.push(`${w.precip_pct}% ${isSnow(w.code, w.temp_f) ? "snow" : "rain"}`);
     rd.append(r1e, el("div", "r2", parts.join(" · ")));
   };
@@ -1324,22 +1328,21 @@ function render24() {
     const w0 = wxAt(x.t);
     if (w0 && w0.precip_pct != null && w0.precip_pct >= 40) { const wc = el("div", "wxi"); wc.setAttribute("aria-hidden", "true"); wc.appendChild(wIcon(isSnow(w0.code, w0.temp_f) ? "snow" : "rain")); col.appendChild(wc); }
     for (let r = rows - 1; r >= 0; r--) col.appendChild(el("i", r < n ? "" : "e"));
-    if (x.v != null && (i === 0 || i === peak || i === low)) { const tg = el("span", "tg", x.aqi); tg.setAttribute("aria-hidden", "true"); tg.style.bottom = 4 + n * pitch + 2 + "px"; col.appendChild(tg); }
+    if (x.v != null && (i === peak || i === low)) { const tg = el("span", "tg", x.aqi); tg.setAttribute("aria-hidden", "true"); tg.style.bottom = 4 + n * pitch + 2 + "px"; col.appendChild(tg); }
     col.addEventListener("click", () => show(i));
     col.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") show(i); });
     cols.push(col); grid.appendChild(col);
-    const mi = el("i"); mi.style.background = "var(--mix)"; mi.style.opacity = mixOp(ciOf(x.m)); mix.appendChild(mi);
-    if (i % 3 === 0) axis.appendChild(el("div", i === 0 ? "now" : "", i === 0 ? "Now" : fH(d0(x.t))));
+    if (i % 3 === 0) axis.appendChild(el("div", "", fH(d0(x.t))));
   });
   // drag across the columns on a phone to scrub through the hours
   grid.addEventListener("pointermove", e => { if (e.pointerType === "mouse" || !e.buttons) return;
     const r = grid.getBoundingClientRect(); show(Math.max(0, Math.min(23, Math.floor((e.clientX - r.left) / r.width * 24)))); });
   if (best) { const u = el("i"); u.style.gridColumn = `${best.i + 1} / span 2`; under.appendChild(u);
-    const s = el("span", "", "Best " + spanP(best.t)); s.style.gridColumn = `${Math.max(1, Math.min(best.i - 1, 19))} / span 6`; bl.appendChild(s); }
-  mix.setAttribute("aria-hidden", "true"); under.setAttribute("aria-hidden", "true");
-  const foot = el("div", "foot small"), sw = el("span", "sw"); sw.append(el("i"), "Trapped air, darker is less mixing"); foot.appendChild(sw);
-  $("i24").dataset.info = `Each column is an hour and each dot is ${step} AQI, from the hourly PM2.5 forecast (${src === "NOAA" ? "NOAA" + (bc ? ", bias-corrected" : "") : src === "CAMS" ? "CAMS" : "NOAA, gaps filled by CAMS"}). ${ratio ? `The first hours are adjusted toward what the station is measuring now (the model was running ${ratio < 1 ? Math.round(1 / ratio * 10) / 10 + "× high" : Math.round(ratio * 10) / 10 + "× low"}), fading back to the model over 12 hours. ` : ""}Color is the AQI category. The darker pair is the best 2-hour window between 6 AM and 8 PM. The dots underneath show trapped air: darker means less mixing. Tap or drag across the columns to see each hour.`;
-  host.append(rd, grid, under, bl, mix, axis, foot);
+    bestEl.append(el("i", "bk"), "Best " + spanP(best.t)); } // the header names the window; the bar under the dots shows where it is
+  else bestEl.textContent = `1 dot = ${step} AQI`;
+  under.setAttribute("aria-hidden", "true");
+  $("i24").dataset.info = `Each column is an hour and each dot is ${step} AQI, from the hourly PM2.5 forecast (${src === "NOAA" ? "NOAA" + (bc ? ", bias-corrected" : "") : src === "CAMS" ? "CAMS" : "NOAA, gaps filled by CAMS"}). ${ratio ? `The first hours are adjusted toward what the station is measuring now (the model was running ${ratio < 1 ? Math.round(1 / ratio * 10) / 10 + "× high" : Math.round(ratio * 10) / 10 + "× low"}), fading back to the model over 12 hours. ` : ""}Color is the AQI category. The bar under the dots marks the best 2-hour window between 6 AM and 8 PM, named at the top right. Tap or drag across the columns to see each hour.`;
+  host.append(rd, grid, under, axis);
   show(0);
 }
 const d0 = t => new Date(t);
@@ -1428,7 +1431,7 @@ function renderTrend() {
   if (gap.length) item(" dash", "var(--s-2)", "CAMS, where NOAA has no forecast");
   $("i3").dataset.info = METRIC === "o3"
     ? "Measured ozone and NOAA's hourly forecast, one dot per hour. The shaded band is the range between NOAA and the CAMS global model: wider means less certain. Hollow dots are CAMS, in hours NOAA doesn't cover. The dashed line at 70 ppb is where EPA's AQI turns orange. Ozone peaks on sunny summer afternoons; in winter, PM2.5 matters more."
-    : "Dark dots are what the station measured and blue dots are NOAA's hourly forecast. The shaded band is the range between NOAA and the CAMS global model (scaled to your station): wider means less certain. Hollow dots are CAMS, in hours NOAA doesn't cover. Shaded backgrounds are AQI categories, labeled in µg/m³. Models tend to under-predict deep inversions, so use the official forecast for whether it's a bad day and these dots for when.";
+    : "Dark dots are what the station measured and blue dots are NOAA's hourly forecast. The shaded band is the range between NOAA and the CAMS global model (scaled to your station): wider means less certain. Hollow dots are CAMS, in hours NOAA doesn't cover. Shaded backgrounds are AQI categories, labeled in µg/m³. Models tend to under-predict deep inversions, so use the Utah DAQ forecast for whether it's a bad day and these dots for when.";
   $("unit").textContent = METRIC === "o3" ? "Ozone, ppb" : "PM2.5, µg/m³";
   chart($("chart"), { series: s, x0, x1, H: innerWidth >= 1000 ? 300 : 240, unit, range, ...cfg });
 }
@@ -1446,7 +1449,7 @@ function renderStatus() {
   $("shed").textContent = D.clearing && D.clearing.airshed ? ` (airshed ${D.clearing.airshed})` : "";
   $("cal").textContent = cal ? ` (currently ×${cal.factor}, from ${cal.hours} hours at ${cal.station})` : "";
 }
-for (const [id, t] of Object.entries({"ival": "Inversion reads the National Weather Service Clearing Index together with the air right now. Under 500 is poor ventilation, but over clean air it's only a heads-up: pollution usually takes days to build. The drawing shows the valley between the Oquirrhs and the Wasatch. The lid height is the weather model's mixing height for this hour, an estimate rather than a measurement."})) $(id).dataset.info = t;
+for (const [id, t] of Object.entries({"ival": "The dashed line is the lid: warm air that traps pollution in the valley. The dots are the air."})) $(id).dataset.info = t;
 const sheet = $("about");
 $("about-btn").addEventListener("click", () => sheet.showModal());
 $("about-x").addEventListener("click", () => sheet.close());
@@ -1460,7 +1463,7 @@ function setUpdated() {
 }
 function renderAll() {
   resolveSel(); buildView(); buildCal(); drawPill(); syncUrl(); setUpdated();
-  renderHero(); renderValley(); render24(); renderConds(); renderTrend(); renderDays(); renderStatus();
+  renderHero(); renderValleyMap(); renderValley(); render24(); renderTrend(); renderDaqLinks(); renderStatus();
 }
 async function load() {
   const ub = $("upd"); ub.classList.add("spin");
