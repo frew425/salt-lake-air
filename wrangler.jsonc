@@ -4,6 +4,11 @@
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
+  // Cloudflare creates the DNS records and certificates for these on deploy.
+  "routes": [
+    { "pattern": "saltlakeair.org", "custom_domain": true },
+    { "pattern": "www.saltlakeair.org", "custom_domain": true }
+  ],
   // The page, data.json and images are served as plain files. .assetsignore lists what to leave out.
   "assets": { "directory": ".", "binding": "ASSETS" },
   // Starts the data update at :15. The :45 run only acts if the :15 one was missed.
