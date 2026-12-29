@@ -2,7 +2,15 @@
 
 A one-page, phone-friendly air quality dashboard for the Salt Lake and Utah valleys. Visitors choose the Utah DAQ air monitoring station closest to them from a map; their location is never requested. It answers "is it bad now, and is it going to get better or worse later today?"
 
-A GitHub Action runs every hour, pulls the data below into `data.json`, and commits it. GitHub Pages serves `index.html`, which reads that file.
+Live at https://saltlakeair.org
+
+A GitHub Action runs every hour, pulls the data below into `data.json`, and commits it. Cloudflare redeploys on every commit and serves `index.html`, which reads that file.
+
+## Hosting
+
+- **Cloudflare** (Worker `salt-lake-air`) serves the files in this repo at saltlakeair.org. Settings are in `wrangler.jsonc`, and `.assetsignore` lists the files it doesn't publish.
+- **The hourly timer** is `worker.js`. It starts the GitHub Action at :15, and again at :45 if the data is more than 40 minutes old. It needs one secret on the Worker, `GITHUB_TOKEN`: a fine-grained GitHub token for this repo with Actions set to Read and write.
+- **The old GitHub address** stays on only to forward visitors. The script at the top of `index.html` does that and carries over their saved station, so leave GitHub Pages turned on.
 
 ## Sources (free, no keys)
 
