@@ -1,0 +1,17 @@
+# Files in this repo that Cloudflare should not publish as part of the site
+.git
+.github
+.gitignore
+.assetsignore
+.wrangler
+.dev.vars*
+.env*
+node_modules
+__pycache__
+package.json
+package-lock.json
+wrangler.jsonc
+worker.js
+fetch_data.py
+README.md
+v3.html

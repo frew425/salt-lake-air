@@ -1,0 +1,11 @@
+{
+  "name": "salt-lake-air",
+  "private": true,
+  "description": "Pins the Cloudflare deploy tool so hourly deploys don't change underneath the site",
+  "scripts": {
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  }
+}

@@ -1,0 +1,13 @@
+// Cloudflare settings for Salt Lake Air. Cloudflare reads this on every deploy.
+{
+  "name": "salt-lake-air",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  // The page, data.json and images are served as plain files. .assetsignore lists what to leave out.
+  "assets": { "directory": ".", "binding": "ASSETS" },
+  // Starts the data update at :15. The :45 run only acts if the :15 one was missed.
+  "triggers": { "crons": ["15,45 * * * *"] },
+  // Keeps a log of each timer run in the Cloudflare dashboard.
+  "observability": { "enabled": true }
+}
